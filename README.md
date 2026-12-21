@@ -230,7 +230,7 @@ Run the initialization service first if required by the Compose configuration. O
 ```bash
 ruff check source/ dags/
 terraform fmt -check -recursive infra
-docker compose down
+docker compose stop
 ```
 
 Match the Ruff configuration used by CI. To use the published image, run `docker pull uchenmaju/cdebite-data-platform:latest` and configure the required runtime services and secrets.
