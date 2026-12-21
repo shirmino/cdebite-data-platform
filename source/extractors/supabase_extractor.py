@@ -1,7 +1,8 @@
-from datetime import datetime, timezone
 import io
-from urllib.parse import quote_plus
 import uuid
+from datetime import UTC, datetime, timezone
+from urllib.parse import quote_plus
+
 import boto3
 import pandas as pd
 from sqlalchemy import create_engine, text
@@ -35,7 +36,7 @@ def get_supabase_engine():
 
 
 def extract_supabase_to_s3(since_ts: str | None = None, ingest_date: str | None = None):
-    ingest_ts = datetime.now(timezone.utc)
+    ingest_ts = datetime.now(UTC)
     ingest_date = ingest_date or ingest_ts.strftime("%Y-%m-%d")
     raw_bucket = get_parameter("/cdebite/prod/s3/raw_lake_bucket", decrypt=False)
 

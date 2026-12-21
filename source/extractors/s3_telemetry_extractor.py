@@ -1,8 +1,10 @@
-from datetime import datetime, timezone
 import io
+from datetime import UTC, datetime, timezone
+
 import boto3
 import pyarrow as pa
 import pyarrow.parquet as pq
+
 from source.extractors.aws_ssm import REGION, get_parameter
 
 S3_CLIENT = boto3.client("s3", region_name=REGION)
@@ -10,7 +12,7 @@ ENTITIES = ["app_events", "driver_gps_pings"]
 
 
 def extract_s3_telemetry(lookback_prefix: str = ""):
-    ingest_ts = datetime.now(timezone.utc).isoformat()
+    ingest_ts = datetime.now(UTC).isoformat()
     source_bucket = get_parameter("/cdebite/prod/s3/source_telemetry_bucket", decrypt=False)
     raw_bucket = get_parameter("/cdebite/prod/s3/raw_lake_bucket", decrypt=False)
 

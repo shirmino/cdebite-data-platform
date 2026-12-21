@@ -1,10 +1,11 @@
 import io
+
 import boto3
 import pyarrow as pa
 import pyarrow.parquet as pq
+from databricks import sql
 from databricks.sdk import WorkspaceClient
 from databricks.sdk.core import Config, oauth_service_principal
-from databricks import sql
 
 from source.extractors.aws_ssm import REGION, get_parameter
 
@@ -113,22 +114,21 @@ def load_bronze_tables():
         server_hostname=server_hostname,
         http_path=http_path,
         credentials_provider=credential_provider,
-    ) as conn:
-        with conn.cursor() as cursor:
-            for table_name, prefix in TABLES.items():
-                rel_dir = prefix.removeprefix("raw/")
-                volume_dir = f"{VOLUME_ROOT}/{rel_dir}"
+    ) as conn, conn.cursor() as cursor:
+        for table_name, prefix in TABLES.items():
+            rel_dir = prefix.removeprefix("raw/")
+            volume_dir = f"{VOLUME_ROOT}/{rel_dir}"
 
-                print(f"[COPY INTO] starting cdebite.bronze.{table_name}...")
-                cursor.execute(f"CREATE TABLE IF NOT EXISTS cdebite.bronze.{table_name}")
-                cursor.execute(f"""
+            print(f"[COPY INTO] starting cdebite.bronze.{table_name}...")
+            cursor.execute(f"CREATE TABLE IF NOT EXISTS cdebite.bronze.{table_name}")
+            cursor.execute(f"""
                     COPY INTO cdebite.bronze.{table_name}
                     FROM '{volume_dir}'
                     FILEFORMAT = PARQUET
                     FORMAT_OPTIONS ('mergeSchema' = 'true')
                     COPY_OPTIONS ('mergeSchema' = 'true')
                 """)
-                print(f"[COPY INTO] cdebite.bronze.{table_name} loaded")
+            print(f"[COPY INTO] cdebite.bronze.{table_name} loaded")
 
 
 if __name__ == "__main__":

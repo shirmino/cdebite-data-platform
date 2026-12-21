@@ -1,9 +1,9 @@
-from datetime import datetime, timedelta
 import logging
+from datetime import datetime, timedelta
+
 from airflow.decorators import dag
 from airflow.operators.bash import BashOperator
 from airflow.utils.email import send_email
-
 
 logger = logging.getLogger(__name__)
 

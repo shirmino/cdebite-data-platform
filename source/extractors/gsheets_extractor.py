@@ -1,5 +1,6 @@
-from datetime import datetime, timezone
 import io
+from datetime import UTC, datetime, timezone
+
 import boto3
 import gspread
 import pandas as pd
@@ -10,7 +11,7 @@ S3_CLIENT = boto3.client("s3", region_name=REGION)
 
 
 def extract_gsheets_to_s3(ingest_date: str | None = None):
-    ingest_ts = datetime.now(timezone.utc)
+    ingest_ts = datetime.now(UTC)
     ingest_date = ingest_date or ingest_ts.strftime("%Y-%m-%d")
 
     sa_creds = get_json_parameter("/cdebite/prod/google/service_account_json", decrypt=True)
