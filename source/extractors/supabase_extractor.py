@@ -1,6 +1,6 @@
 import io
 import uuid
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import quote_plus
 
 import boto3

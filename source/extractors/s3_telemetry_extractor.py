@@ -1,5 +1,5 @@
 import io
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 
 import boto3
 import pyarrow as pa
