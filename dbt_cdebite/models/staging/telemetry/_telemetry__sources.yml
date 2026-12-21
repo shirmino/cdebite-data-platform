@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: telemetry
+    database: cdebite
+    schema: bronze
+    tables:
+      - name: app_events
+      - name: driver_gps_pings

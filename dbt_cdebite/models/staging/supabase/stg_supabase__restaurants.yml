@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_supabase__restaurants
+    description: "Staged restaurant partner master records from Supabase."
+    columns:
+      - name: restaurant_id
+        description: "Primary key uniquely identifying each restaurant."
+        tests:
+          - not_null
+          - unique
+      - name: restaurant_name
+        description: "Display name of the restaurant."
+        tests:
+          - not_null
+      - name: cuisine_type
+        description: "Normalized cuisine category."
+      - name: city
+        description: "City where the restaurant operates."
+      - name: street_address
+        description: "Street address of the restaurant."
+      - name: latitude
+        description: "Restaurant latitude coordinate."
+      - name: longitude
+        description: "Restaurant longitude coordinate."
+      - name: avg_prep_time_mins
+        description: "Average order preparation time in minutes."
+      - name: is_active
+        description: "Boolean flag indicating whether the restaurant is active."
+      - name: created_at
+        description: "Timestamp when the restaurant was created."
+      - name: updated_at
+        description: "Timestamp when the restaurant record was last updated."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

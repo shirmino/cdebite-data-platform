@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: supabase
+    database: cdebite
+    schema: bronze
+    tables:
+      - name: users
+      - name: restaurants
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: couriers

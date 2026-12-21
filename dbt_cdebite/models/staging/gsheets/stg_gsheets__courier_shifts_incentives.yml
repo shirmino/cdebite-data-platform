@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_gsheets__courier_shifts_incentives
+    description: "Cleaned, typed, and deduplicated courier shift schedules and incentive rates from Google Sheets."
+    columns:
+      - name: shift_id
+        description: "Primary key uniquely identifying each courier shift."
+        tests:
+          - not_null
+          - unique
+
+      - name: courier_id
+        description: "Foreign key referencing stg_supabase__couriers."
+        tests:
+          - not_null
+
+      - name: city
+        description: "City where the shift takes place."
+        tests:
+          - not_null
+
+      - name: vehicle_type
+        description: "Normalized vehicle type assigned for the shift."
+        tests:
+          - not_null
+
+      - name: shift_start_ts
+        description: "UTC timestamp when the shift starts."
+        tests:
+          - not_null
+
+      - name: shift_end_ts
+        description: "UTC timestamp when the shift ends."
+        tests:
+          - not_null
+
+      - name: base_hourly_rate
+        description: "Base hourly pay rate for the shift."
+        tests:
+          - not_null
+
+      - name: peak_bonus_per_order
+        description: "Bonus paid per completed order during peak hours."
+        tests:
+          - not_null
+
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

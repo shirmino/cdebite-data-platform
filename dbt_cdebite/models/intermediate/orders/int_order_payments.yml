@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_order_payments
+    description: "Order-grain rollup of payment attempts, gross paid amounts, and support refunds/disputes."
+    columns:
+      - name: order_id
+        description: "Primary key uniquely identifying each order."
+        tests:
+          - not_null
+          - unique
+      - name: payment_attempt_count
+        description: "Total number of payment attempts for the order."
+      - name: succeeded_payment_count
+        description: "Number of succeeded payment attempts."
+      - name: failed_payment_count
+        description: "Number of failed payment attempts."
+      - name: is_paid
+        description: "True if at least one payment attempt succeeded."
+        tests:
+          - not_null
+      - name: gross_paid_amount
+        description: "Total amount collected from succeeded payments."
+        tests:
+          - not_null
+      - name: total_refund_amount
+        description: "Total amount refunded across support dispute tickets."
+        tests:
+          - not_null
+      - name: net_paid_amount
+        description: "Gross paid amount minus total refunded amount."
+        tests:
+          - not_null
+      - name: dispute_ticket_count
+        description: "Number of support/refund tickets linked to the order."
+      - name: has_dispute
+        description: "Boolean flag indicating if the order has any dispute ticket."

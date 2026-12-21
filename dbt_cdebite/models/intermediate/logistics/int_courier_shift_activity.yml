@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_courier_shift_activity
+    description: "Shift-grain intermediate model combining courier shift schedules, pay estimates, and GPS telemetry summaries."
+    columns:
+      - name: shift_id
+        description: "Primary key uniquely identifying each courier shift."
+        tests:
+          - not_null
+          - unique
+      - name: courier_id
+        description: "Foreign key referencing stg_supabase__couriers."
+        tests:
+          - not_null
+      - name: shift_start_ts
+        description: "Shift start timestamp."
+        tests:
+          - not_null
+      - name: shift_end_ts
+        description: "Shift end timestamp."
+        tests:
+          - not_null
+      - name: shift_duration_hours
+        description: "Calculated length of the shift in hours."
+      - name: estimated_base_pay
+        description: "Estimated base pay computed as shift_duration_hours * base_hourly_rate."
+      - name: total_gps_pings
+        description: "Total GPS telemetry pings emitted by the courier during the shift window."
+      - name: distinct_orders_pinged
+        description: "Count of distinct active orders seen in GPS pings during the shift."

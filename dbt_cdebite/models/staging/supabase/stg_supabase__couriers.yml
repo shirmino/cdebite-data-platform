@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_supabase__couriers
+    description: "Deduplicated courier master data."
+    columns:
+      - name: courier_id
+        description: "Primary key for couriers."
+        tests:
+          - unique
+          - not_null
+      - name: full_name
+        tests:
+          - not_null
+      - name: phone_number
+      - name: city
+      - name: vehicle_type
+      - name: created_at
+      - name: ingest_date
+      - name: _source_table
+      - name: _ingested_at

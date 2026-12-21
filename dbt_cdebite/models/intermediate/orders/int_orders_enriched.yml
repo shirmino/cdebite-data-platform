@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: "Central order-grain intermediate model combining orders, item rollups, payments, disputes, promos, and active commission contracts."
+    columns:
+      - name: order_id
+        description: "Primary key uniquely identifying each order."
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: "Foreign key referencing stg_supabase__users."
+        tests:
+          - not_null
+      - name: restaurant_id
+        description: "Foreign key referencing stg_supabase__restaurants."
+        tests:
+          - not_null
+      - name: order_status
+        description: "Current lifecycle status of the order."
+        tests:
+          - not_null
+      - name: placed_at
+        description: "Timestamp when the order was placed."
+        tests:
+          - not_null
+      - name: subtotal_amount
+        description: "Order subtotal before discounts."
+      - name: discount_amount
+        description: "Discount applied to the order."
+      - name: total_amount
+        description: "Final order total amount."
+      - name: is_paid
+        description: "Whether the order has a succeeded payment."
+      - name: net_paid_amount
+        description: "Gross paid amount minus any refunds."
+      - name: commission_pct
+        description: "Active restaurant commission rate percentage at the time of the order."
+      - name: estimated_commission_amount
+        description: "Estimated platform commission derived from subtotal * (commission_pct / 100)."

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_gsheets__marketing_campaigns_promos
+    description: "Cleaned and standardized marketing campaigns and promo codes from Google Sheets."
+    columns:
+      - name: campaign_promo_id
+        description: "Primary key identifying the campaign promo."
+        tests:
+          - not_null
+          - unique
+      - name: campaign_name
+        description: "Name of the marketing campaign."
+      - name: promo_code
+        description: "Uppercased promotional code."
+      - name: discount_type
+        description: "Normalized discount type."
+      - name: discount_value
+        description: "Numeric value of the discount."
+      - name: min_order_subtotal
+        description: "Minimum order subtotal required to apply the promo."
+      - name: target_city
+        description: "Target city for the campaign."
+      - name: start_date
+        description: "Campaign start date."
+      - name: end_date
+        description: "Campaign end date."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

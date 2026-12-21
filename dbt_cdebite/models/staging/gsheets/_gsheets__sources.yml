@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: gsheets
+    database: cdebite
+    schema: bronze
+    tables:
+      - name: restuarant_commission_contracts
+      - name: courier_shifts_incentives
+      - name: support_refunds_disputes
+      - name: marketing_campaigns_promos

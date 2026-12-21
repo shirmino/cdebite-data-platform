@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_telemetry__app_events
+    description: "Cleaned, typed, and deduplicated app telemetry events from cdebite.bronze.app_events."
+    columns:
+      - name: event_id
+        description: "Primary key uniquely identifying each app event."
+        tests:
+          - not_null
+          - unique
+      - name: session_id
+        description: "Session identifier grouping user interactions."
+      - name: user_id
+        description: "Foreign key referencing stg_supabase__users."
+      - name: order_id
+        description: "Optional foreign key referencing stg_supabase__orders."
+      - name: restaurant_id
+        description: "Optional foreign key referencing stg_supabase__restaurants."
+      - name: event_name
+        description: "Normalized name of the tracked event."
+        tests:
+          - not_null
+      - name: promo_code
+        description: "Uppercased promo code associated with the event, if any."
+      - name: device_platform
+        description: "Normalized client device platform (e.g., ios, android, web)."
+      - name: app_version
+        description: "Client application version."
+      - name: city
+        description: "City where the event occurred."
+      - name: event_properties
+        description: "Raw JSON payload containing event-specific properties."
+      - name: event_ts
+        description: "Timestamp when the app event occurred."
+        tests:
+          - not_null
+      - name: ingested_at
+        description: "Timestamp when the event was ingested upstream."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

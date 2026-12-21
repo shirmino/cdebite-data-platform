@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Customer dimension enriched with lifetime order and spend metrics."
+    columns:
+      - name: user_id
+        description: "Primary key uniquely identifying each customer."
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        tests:
+          - not_null
+      - name: lifetime_order_count
+        tests:
+          - not_null

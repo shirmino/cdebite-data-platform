@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_telemetry__driver_gps_pings
+    description: "Cleaned, typed, and deduplicated courier GPS telemetry pings."
+    columns:
+      - name: ping_id
+        description: "Primary key uniquely identifying each GPS ping."
+        tests:
+          - not_null
+          - unique
+      - name: courier_id
+        description: "Foreign key referencing stg_supabase__couriers."
+        tests:
+          - not_null
+      - name: order_id
+        description: "Optional foreign key referencing stg_supabase__orders."
+      - name: latitude
+        description: "Latitude coordinate in decimal degrees."
+        tests:
+          - not_null
+      - name: longitude
+        description: "Longitude coordinate in decimal degrees."
+        tests:
+          - not_null
+      - name: speed_kmh
+        description: "Instantaneous speed in km/h."
+      - name: heading_deg
+        description: "Compass heading in degrees."
+      - name: accuracy_m
+        description: "GPS accuracy radius in meters."
+      - name: courier_status
+        description: "Normalized courier state at ping time."
+      - name: battery_pct
+        description: "Courier device battery percentage."
+      - name: ping_ts
+        description: "Timestamp when the GPS ping was recorded."
+        tests:
+          - not_null
+      - name: received_at
+        description: "Timestamp when the ping was received by the server."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

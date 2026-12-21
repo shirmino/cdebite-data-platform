@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_supabase__users
+    description: "Staged customer user records from Supabase with cleaned names and phone numbers."
+    columns:
+      - name: user_id
+        description: "Primary key uniquely identifying each user."
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        description: "Cleaned full name of the user."
+        tests:
+          - not_null
+      - name: email
+        description: "Lowercased and trimmed email address."
+      - name: phone_number
+        description: "Digits-only phone number with extensions and country prefix stripped."
+      - name: city
+        description: "User's city."
+      - name: account_status
+        description: "Normalized account status."
+      - name: signup_at
+        description: "Timestamp when the user signed up."
+      - name: updated_at
+        description: "Timestamp when the user record was last updated."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

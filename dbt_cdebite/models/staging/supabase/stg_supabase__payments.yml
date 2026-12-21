@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_supabase__payments
+    description: "Staged payment transactions linked to orders from Supabase."
+    columns:
+      - name: payment_id
+        description: "Primary key uniquely identifying the payment transaction."
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Foreign key referencing stg_supabase__orders."
+        tests:
+          - not_null
+      - name: payment_method
+        description: "Normalized payment method."
+      - name: payment_status
+        description: "Normalized status of the payment transaction."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['succeeded', 'failed']
+      - name: amount
+        description: "Gross payment amount."
+        tests:
+          - not_null
+      - name: currency
+        description: "ISO 4217 currency code."
+      - name: provider_txn_ref
+        description: "External payment provider transaction reference."
+      - name: attempt_number
+        description: "Payment attempt sequence number."
+      - name: created_at
+        description: "Timestamp when the payment record was created."
+      - name: updated_at
+        description: "Timestamp when the payment record was last updated."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

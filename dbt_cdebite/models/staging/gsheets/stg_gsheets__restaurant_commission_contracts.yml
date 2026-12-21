@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_gsheets__restaurant_commission_contracts
+    description: "Cleaned and typed restaurant commission contract terms from Google Sheets."
+    columns:
+      - name: contract_id
+        description: "Primary key uniquely identifying each commission contract."
+        tests:
+          - not_null
+          - unique
+      - name: restaurant_id
+        description: "Foreign key referencing stg_supabase__restaurants."
+        tests:
+          - not_null
+      - name: restaurant_name
+        description: "Restaurant name as listed on the contract."
+      - name: commission_pct
+        description: "Commission percentage rate charged per order."
+        tests:
+          - not_null
+      - name: onboarding_fee
+        description: "One-time onboarding fee for the restaurant."
+      - name: effective_from
+        description: "Contract start date."
+      - name: effective_to
+        description: "Contract end date, if applicable."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

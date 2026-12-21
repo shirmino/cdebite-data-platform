@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: dim_couriers
+    description: "Courier dimension enriched with lifetime shift hours, base pay estimates, and GPS activity."
+    columns:
+      - name: courier_id
+        description: "Primary key uniquely identifying each courier."
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        tests:
+          - not_null

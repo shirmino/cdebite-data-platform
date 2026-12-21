@@ -1,0 +1,17 @@
+.env
+*.env
+.git
+.github
+.vscode/
+logs/
+__pycache__/
+*.pyc
+dbt_cdebite/target/
+dbt_cdebite/logs/
+dbt_cdebite/dbt_packages/
+infra/.terraform/
+infra/terraform.tfvars
+infra/**/.terraform/
+*.tfstate
+*.tfstate.*
+*.json

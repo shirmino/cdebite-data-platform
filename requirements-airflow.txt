@@ -1,0 +1,11 @@
+dbt-databricks
+boto3
+pandas
+pyarrow
+sqlalchemy
+psycopg2-binary
+gspread
+google-auth
+databricks-sdk
+databricks-sql-connector
+python-dotenv

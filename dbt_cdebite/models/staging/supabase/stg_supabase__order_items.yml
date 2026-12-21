@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_supabase__order_items
+    description: "Staged line-item records for customer orders from Supabase."
+    columns:
+      - name: order_item_id
+        description: "Primary key uniquely identifying each order line item."
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Foreign key referencing stg_supabase__orders."
+        tests:
+          - not_null
+      - name: item_name
+        description: "Name of the ordered menu item."
+      - name: item_category
+        description: "Normalized category of the menu item."
+      - name: quantity
+        description: "Number of units ordered."
+        tests:
+          - not_null
+      - name: unit_price
+        description: "Price per unit of the item."
+        tests:
+          - not_null
+      - name: line_total
+        description: "Total price for the line item."
+      - name: created_at
+        description: "Timestamp when the line item was created."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."

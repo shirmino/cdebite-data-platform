@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_restaurants
+    description: "Restaurant partner dimension enriched with lifetime GMV and commission metrics."
+    columns:
+      - name: restaurant_id
+        description: "Primary key uniquely identifying each restaurant."
+        tests:
+          - not_null
+          - unique
+      - name: restaurant_name
+        tests:
+          - not_null
+      - name: total_orders
+        tests:
+          - not_null

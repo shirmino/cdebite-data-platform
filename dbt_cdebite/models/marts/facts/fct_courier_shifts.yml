@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fct_courier_shifts
+    description: "Shift-grain fact table for courier hours, estimated base pay, and telemetry activity."
+    columns:
+      - name: shift_id
+        description: "Primary key uniquely identifying each courier shift."
+        tests:
+          - not_null
+          - unique
+      - name: courier_id
+        tests:
+          - not_null
+      - name: shift_date
+        tests:
+          - not_null

@@ -1,0 +1,13 @@
+dbt_cdebite:
+  target: prod
+  outputs:
+    prod:
+      type: databricks
+      catalog: cdebite
+      schema: default
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "/sql/1.0/warehouses/61baf66da5f526e4"
+      auth_type: oauth
+      client_id: "{{ env_var('DATABRICKS_CLIENT_ID') }}"
+      client_secret: "{{ env_var('DATABRICKS_CLIENT_SECRET') }}"
+      threads: 4

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Order-grain fact table for revenue, discount, refund, and commission analytics."
+    columns:
+      - name: order_id
+        description: "Primary key uniquely identifying each order."
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        tests:
+          - not_null
+      - name: restaurant_id
+        tests:
+          - not_null
+      - name: placed_at
+        tests:
+          - not_null
+      - name: order_date
+        tests:
+          - not_null

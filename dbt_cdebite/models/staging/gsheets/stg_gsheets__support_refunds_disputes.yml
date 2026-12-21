@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_gsheets__support_refunds_disputes
+    description: "Cleaned and typed customer support refunds and dispute tickets from Google Sheets."
+    columns:
+      - name: ticket_id
+        description: "Primary key uniquely identifying each support ticket."
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Foreign key referencing stg_supabase__orders."
+        tests:
+          - not_null
+      - name: reason
+        description: "Reason recorded for the refund or dispute."
+      - name: refund_amount
+        description: "Monetary refund amount."
+      - name: status
+        description: "Normalized ticket status."
+        tests:
+          - not_null
+      - name: created_at
+        description: "Timestamp when the ticket was created."
+      - name: _dbt_loaded_at
+        description: "Timestamp when dbt executed this model."
