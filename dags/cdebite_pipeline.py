@@ -4,6 +4,9 @@ from airflow.decorators import dag
 from airflow.operators.bash import BashOperator
 from airflow.utils.email import send_email
 
+
+logger = logging.getLogger(__name__)
+
 PROJECT_ROOT = "/opt/airflow/cdebite-data-platform"
 DBT_DIR = f"{PROJECT_ROOT}/dbt_cdebite"
 
@@ -38,7 +41,7 @@ def custom_failure_alert(context):
 def notify_success(context):
     dag_id = context["dag"].dag_id
     run_id = context["run_id"]
-    logging.info(f"[OK] DAG SUCCEEDED | dag={dag_id} | run_id={run_id}")
+    logger.info(f"[OK] DAG SUCCEEDED | dag={dag_id} | run_id={run_id}")
 
 
 default_args = {
