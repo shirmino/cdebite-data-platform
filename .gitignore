@@ -11,6 +11,8 @@ infra/.terraform/
 infra/terraform.tfvars
 infra/.terraform.lock.hcl
 infra/**/.terraform/
+dbt_cdebite/.user.yml
+infra/bootstrap/.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.json
