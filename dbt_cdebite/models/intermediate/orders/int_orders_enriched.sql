@@ -36,9 +36,16 @@ enriched as (
         o.order_id,
         o.user_id,
         o.restaurant_id,
+        o.courier_id,
         o.order_status,
         o.promo_code,
+
+        -- Lifecycle timestamps
         o.placed_at,
+        o.preparing_at,
+        o.picked_up_at,
+        o.delivered_at,
+        o.cancelled_at,
 
         -- Item rollups
         coalesce(oi.order_line_count, 0)                            as order_line_count,
@@ -48,6 +55,7 @@ enriched as (
         -- Order financials
         o.subtotal_amount,
         o.discount_amount,
+        o.derived_delivery_fee,
         o.total_amount,
 
         -- Payment & refund enrichment

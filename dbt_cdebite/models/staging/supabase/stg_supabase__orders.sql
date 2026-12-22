@@ -21,6 +21,10 @@ select
     cast(subtotal_amount as decimal(12, 2)) as subtotal_amount,
     cast(discount_amount as decimal(12, 2)) as discount_amount,
     cast(total_amount as decimal(12, 2)) as total_amount,
+    cast(
+        greatest(total_amount - (subtotal_amount - discount_amount), 0.00)
+        as decimal(12, 2)
+    ) as derived_delivery_fee,
     lower(trim(order_status)) as order_status,
     cast(placed_at as timestamp) as placed_at,
     cast(preparing_at as timestamp) as preparing_at,
